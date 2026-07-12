@@ -1,26 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Profile</title>
-    @vite('resources/css/app.css')
-</head>
-<body class="bg-gray-55 text-gray-800 font-sans min-h-screen p-8">
-    <div class="container mx-auto max-w-xl bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-        <h1 class="text-2xl font-bold text-gray-900 border-b pb-4 mb-6">Student Information</h1>
-        
-        <div class="bg-blue-50 p-6 rounded-lg mb-6 border border-blue-100">
-            <p class="text-sm text-blue-600 font-bold uppercase tracking-wider mb-1">Profile Identifier</p>
-            <p class="text-xl font-bold text-blue-900">Dynamic Student ID: <span class="underline">{{ $id }}</span></p>
+@extends('layouts.app')
+@section('title', 'Student Profile Dossier')
+@section('parent', 'Registry Dossier')
+@section('page', 'Detailed Record Dossier')
+@section('content')
+<div class="max-w-3xl space-y-6">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-3xl font-black text-gray-900 tracking-tight">
+                {{ $student['name'] }}
+            </h1>
+            <p class="text-xs font-bold text-primary px-2.5 py-1 bg-blue-50 border border-blue-200 rounded-md inline-block mt-1">
+                UID String: #00{{ $student['id'] }}
+            </p>
         </div>
+        <x-button :href="route('students.index')" variant="secondary">Back to Registry</x-button>
+    </div>
 
-        <div class="flex justify-between items-center border-t pt-4">
-            <a href="{{ route('students.index') }}" class="text-sm font-medium text-blue-600 hover:underline">
-                &larr; Return to Main Directory
-            </a>
-            <span class="text-xs text-gray-400 font-mono">Status: Rendered Valid</span>
+    <div class="bg-white rounded-2xl border border-gray-200 p-8 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+            <p class="text-xs font-bold uppercase text-gray-400 tracking-wider">Legal Surname & Name</p>
+            <p class="font-bold text-gray-900 text-lg mt-1">{{ $student['name'] }}</p>
+        </div>
+        <div>
+            <p class="text-xs font-bold uppercase text-gray-400 tracking-wider">Email Communication Endpoint</p>
+            <p class="font-mono text-sm text-primary font-bold mt-1">{{ $student['email'] }}</p>
+        </div>
+        <div>
+            <p class="text-xs font-bold uppercase text-gray-400 tracking-wider">Mobile Telecom Connection</p>
+            <p class="font-semibold text-gray-800 mt-1">{{ $student['phone'] }}</p>
+        </div>
+        <div>
+            <p class="text-xs font-bold uppercase text-gray-400 tracking-wider">Gender Orientation Identity</p>
+            <p class="font-semibold text-gray-800 mt-1">{{ $student['gender'] }}</p>
+        </div>
+        <div>
+            <p class="text-xs font-bold uppercase text-gray-400 tracking-wider">Class Cohort Group Allocation</p>
+            <p class="font-bold text-primary mt-1">{{ $student['class'] }}</p>
+        </div>
+        <div>
+            <p class="text-xs font-bold uppercase text-gray-400 tracking-wider">System Operational State</p>
+            <div class="mt-2">
+                @include('pages.students.partials.status', ['status' => $student['status']])
+            </div>
         </div>
     </div>
-</body>
-</html>
+</div>
+@endsection

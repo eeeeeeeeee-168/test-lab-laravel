@@ -1,32 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register Student</title>
-    @vite('resources/css/app.css')
-</head>
-<body class="bg-gray-55 text-gray-800 font-sans min-h-screen p-8">
-    <div class="container mx-auto max-w-xl bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-        <h1 class="text-2xl font-bold text-gray-900 border-b pb-4 mb-6">Register New Student</h1>
-        
-        <div class="space-y-4 mb-8">
-            <div>
-                <label class="block text-sm font-semibold text-gray-600 mb-1">Full Name</label>
-                <input type="text" placeholder="e.g. Sok Dara" disabled class="w-full px-4 py-2 border rounded-lg bg-gray-50 text-gray-400 cursor-not-allowed border-gray-200">
-            </div>
-            <div>
-                <label class="block text-sm font-semibold text-gray-600 mb-1">Class Option</label>
-                <input type="text" placeholder="e.g. M1" disabled class="w-full px-4 py-2 border rounded-lg bg-gray-50 text-gray-400 cursor-not-allowed border-gray-200">
-            </div>
+@extends('layouts.app')
+@section('title', 'Register New Candidate Workspace')
+@section('parent', 'Students Entry')
+@section('page', 'Create Record Instance UI')
+@section('content')
+<div class="max-w-3xl space-y-6">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-black text-gray-900 tracking-tight">Add New Registration</h1>
+            <p class="text-xs text-gray-400 font-medium mt-0.5">This view template operates exclusively for custom parameter structuring layout validation tests.</p>
         </div>
-
-        <div class="border-t pt-4 flex items-center justify-between">
-            <button class="bg-blue-600 text-white font-medium px-5 py-2 rounded-lg opacity-70 cursor-not-allowed">Submit Record</button>
-            <a href="{{ route('students.index') }}" class="text-sm font-medium text-gray-500 hover:text-blue-600 transition flex items-center">
-                &larr; Back to Student Directory
-            </a>
-        </div>
+        <x-button :href="route('students.index')" variant="secondary">Discard Changes</x-button>
     </div>
-</body>
-</html>
+
+    <div class="bg-white rounded-2xl border border-gray-200 p-8 shadow-xs">
+        <form action="{{ route('students.index') }}" method="GET" class="space-y-6">
+            @include('pages.students.partials.form')
+            
+            <div class="border-t border-gray-100 pt-6 flex justify-end gap-3">
+                <x-button :href="route('students.index')" variant="secondary">Cancel Space</x-button>
+                <button type="submit" class="bg-primary hover:bg-secondary text-white font-bold text-sm px-6 py-2.5 rounded-full transition shadow-xs cursor-pointer">Save UI Context Sample</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
